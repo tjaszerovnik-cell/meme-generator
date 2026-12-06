@@ -1,0 +1,75 @@
+<!doctype html>
+<html lang="sl">
+<head>
+  <meta charset="utf-8">
+  <title>Meme Generator</title>
+  <style>
+    label { 
+        display: block; 
+        margin: 1px 0; 
+    }
+    input { 
+        display: block; 
+        margin-top: 4px; 
+    }
+    button { 
+        padding: 6px 5px; 
+        margin-top: 10px; 
+    }
+    #meme-generator { 
+        text-align: left; 
+        margin-left: 20px;
+    }
+    form{
+        margin-left: 20px;
+    }
+    img{
+        margin-left: 20px;
+        height: 500px;
+    }
+    td{
+        vertical-align: top;
+    }
+    button, .gumb {
+      display: inline-block;
+      padding: 8px 14px;
+      border: 1px solid;
+      border-radius: 4px;
+      background: #f3f3f3;
+      color: #222;
+      text-decoration: none;
+      cursor: pointer;
+    }
+  </style>
+</head>
+<body>
+    <table>
+        <tr>
+            <td>
+                <h1 id="meme-generator">Meme Generator</h1>
+                <form action="/meme" method="post" enctype="multipart/form-data">
+                    <label>Izberi sliko JPG ali PNG
+                        <input type="file" name="slika" accept="image/jpeg,image/png" required>
+                    </label>
+                    <label>Zgornji napis
+                        <input type="text" name="zgoraj" required>
+                    </label>
+                    <label>Spodnji napis
+                        <input type="text" name="spodaj" required>
+                    </label>
+                    <button type="submit">Ustvari meme</button>
+                </form>
+            </td>
+            <td>
+                <img src="{{ meme_url }}" alt="Ustvarjeni meme">
+            </td>
+        </tr>
+        <tr>
+            <td></td>
+            <td>
+                <a class="gumb" href="{{ meme_url }}" target="_blank" rel="noopener">Odpri meme v novem zavihku</a>
+            </td>
+        </tr>
+    </table>
+</body>
+</html>
